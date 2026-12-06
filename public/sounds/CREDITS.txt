@@ -1,0 +1,9 @@
+Campfire sound ambience — Glaneur de sons
+Source: https://commons.wikimedia.org/wiki/File:Campfire_sound_ambience.ogg
+Original recording: https://www.freesound.org/people/Glaneur%20de%20sons/sounds/29727/
+License: Creative Commons Attribution 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/
+
+The original recording is bundled unchanged as fireplace-natural.ogg.
+Playback adaptation: two-second loop crossfade, gentle high/low-pass filtering,
+dynamic compression of loud crackles, reduced volume, and a three-second fade-in.

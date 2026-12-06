@@ -25,3 +25,5 @@
 @media(min-width:769px) and (max-height:800px){.intro{top:135px}.intro h1{font-size:4rem;margin:20px 0}.intro p{margin-bottom:22px}.intro .signature{margin-top:22px}.intro-bottom{bottom:66px}}
 @keyframes lift-lid{0%,28%{transform:translateY(-90px)}45%{transform:translate3d(8px,-94px,0)}72%,100%{transform:translate3d(68px,-91px,-20px) rotateY(6deg)}}
 .tree-lights{animation:gentle-blink 2s ease-in-out infinite alternate}@keyframes gentle-blink{0%,20%{opacity:.12}70%,100%{opacity:1}}
+
+.sound-credit{display:block;padding:10px 12px;font-size:.7rem;color:#b9ad93;text-decoration:underline;text-underline-offset:3px}
