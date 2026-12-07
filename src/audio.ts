@@ -1,5 +1,11 @@
 import {giftConfig} from './giftConfig';
+export const musicTracks=[
+ {title:'Тихая ночь',subtitle:'Silent Night · фортепиано',file:'silent-night.mp3'},
+ {title:'Рождественские колокольчики',subtitle:'Jingle Bells · спокойная версия',file:'jingle-bells.mp3'},
+ {title:'Счастливого Рождества',subtitle:'We Wish You a Merry Christmas',file:'we-wish-you.mp3'}
+];
 class Soundscape {
+ trackIndex=0; musicError='';
  ctx?:AudioContext; gain?:GainNode; music?:HTMLAudioElement; volume=.25; musicVolume=.5; fireVolume=1; fireEnabled=true; fireAudio?:HTMLAudioElement;
  async start(){
   if(!this.ctx){this.ctx=new AudioContext();this.gain=this.ctx.createGain();this.gain.gain.value=this.volume;this.gain.connect(this.ctx.destination);}
@@ -17,7 +23,9 @@ class Soundscape {
   // No filters, compression, generated noise, resampling, or overlapping copies.
   if(this.fireAudio.paused)await this.fireAudio.play();
  }
- getMusic(){if(!this.music){this.music=new Audio(giftConfig.music||import.meta.env.BASE_URL+'music/silent-night.mp3');this.music.loop=true;this.music.volume=this.volume*this.musicVolume;}return this.music;}
+ trackUrl(){return this.trackIndex===0&&giftConfig.music?giftConfig.music:import.meta.env.BASE_URL+'music/'+musicTracks[this.trackIndex].file;}
+ getMusic(){if(!this.music){this.music=new Audio(this.trackUrl());this.music.loop=false;this.music.volume=this.volume*this.musicVolume;this.music.onended=()=>{void this.selectTrack(this.trackIndex+1,true).catch(()=>{this.musicError='Не удалось включить следующую композицию.'})};}return this.music;}
+ async selectTrack(index:number,play=!!this.music&&!this.music.paused){this.trackIndex=((index%musicTracks.length)+musicTracks.length)%musicTracks.length;this.musicError='';const audio=this.getMusic();audio.pause();audio.src=this.trackUrl();audio.load();if(play)await audio.play();}
  async playMusic(){await this.start();await this.getMusic().play();}
  pauseMusic(){this.music?.pause();}
  setMusicVolume(v:number){this.musicVolume=v;if(this.music)this.music.volume=this.volume*v;}
