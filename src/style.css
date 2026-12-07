@@ -27,3 +27,5 @@
 .tree-lights{animation:gentle-blink 2s ease-in-out infinite alternate}@keyframes gentle-blink{0%,20%{opacity:.12}70%,100%{opacity:1}}
 
 .sound-credit{display:block;padding:10px 12px;font-size:.7rem;color:#b9ad93;text-decoration:underline;text-underline-offset:3px}
+
+.album img{height:clamp(220px,48dvh,480px);object-fit:contain;background:#eae1d1;display:block}.flat-photo img{object-fit:contain}@media(max-width:640px){.album img{height:clamp(210px,43dvh,390px)}}
